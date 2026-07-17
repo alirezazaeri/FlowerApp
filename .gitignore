@@ -1,0 +1,67 @@
+# Android and Gradle generated files
+.gradle/
+.kotlin/
+**/build/
+**/release/
+*.apk
+*.aab
+mapping.txt
+**/mapping/
+**/native-debug-symbols/
+.cxx/
+.externalNativeBuild/
+captures/
+
+# Local IDE and machine configuration
+.idea/
+**/.idea/
+*.iml
+local.properties
+**/local.properties
+.DS_Store
+
+# Signing and local secrets
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+*.signing.properties
+.env
+.env.*
+*.local.properties
+secrets.properties
+
+# Logs, reports, and test output
+*.log
+lint-results*
+**/lint-results*
+test-results/
+**/test-results/
+reports/
+**/reports/
+*audit-report*.md
+*cleanup-report*.md
+*readiness-audit*.md
+*publishing-report*.md
+*validation-report*.md
+*security-report*.md
+*task-report*.md
+
+# Temporary files, backups, and archives
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.bak
+*.backup
+*.orig
+*.zip
+*.tar
+*.tgz
+*.gz
+*.7z
