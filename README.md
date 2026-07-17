@@ -105,14 +105,7 @@ The model is loaded once when first needed. Before inference, the application co
 | Selection | Top-one argmax |
 | Labels | 102 |
 
-### Technical integrity
-
-| Asset | SHA-256 |
-|---|---|
-| `mobilenetv2_optimized.tflite` | `a0a984bb3278a315a62fdfba526c708373a21be6b0a06b68a7d2ccb8adc12f06` |
-| `labels.txt` | `eae17e31e998f57d99cf7cf8f32027bcea8bff3a08408bbea89d3d390395d6c4` |
-
-The model and labels are unchanged from the related [Flower Classification project](https://github.com/alirezazaeri/flower-classification).
+The Android application uses the same TensorFlow Lite model and 102-class label mapping published in the related [Flower Classification project](https://github.com/alirezazaeri/flower-classification).
 
 ## Image preprocessing
 
@@ -247,4 +240,3 @@ The MIT License does not automatically relicense third-party dependencies, pretr
 ## Third-party notices
 
 Upstream projects and data sources retain their own terms. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for component links, license notes, and model and dataset limitations.
-
