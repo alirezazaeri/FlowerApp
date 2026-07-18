@@ -1,7 +1,11 @@
 package com.zaeri.sabourinia.flowerapp.ui.screens
 
 import android.Manifest
+import android.app.Activity
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,6 +26,7 @@ import androidx.compose.material.icons.filled.HourglassTop
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -39,6 +44,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.app.ActivityCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaeri.sabourinia.flowerapp.ui.components.ImageActions
 import com.zaeri.sabourinia.flowerapp.ui.components.InferenceContent
@@ -60,6 +66,7 @@ fun FlowerDemoScreen(viewModel: FlowerViewModel) {
     val scope = rememberCoroutineScope()
     var pendingCameraPath by rememberSaveable { mutableStateOf<String?>(null) }
     var pendingCameraUri by rememberSaveable { mutableStateOf<String?>(null) }
+    var showCameraSettings by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(fileManager) {
         withContext(Dispatchers.IO) { fileManager.cleanStaleFiles() }
@@ -111,9 +118,24 @@ fun FlowerDemoScreen(viewModel: FlowerViewModel) {
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (granted) {
+            showCameraSettings = false
             createAndLaunchCamera()
         } else {
-            viewModel.showError("Camera permission is required to take a photo.")
+            val activity = context as? Activity
+            val canRequestAgain = activity?.let {
+                ActivityCompat.shouldShowRequestPermissionRationale(
+                    it,
+                    Manifest.permission.CAMERA
+                )
+            } == true
+            showCameraSettings = !canRequestAgain
+            viewModel.showError(
+                if (canRequestAgain) {
+                    "Camera permission is required to take a photo."
+                } else {
+                    "Camera access is disabled. Enable it in app settings to take a photo."
+                }
+            )
         }
     }
 
@@ -125,6 +147,7 @@ fun FlowerDemoScreen(viewModel: FlowerViewModel) {
             modelStatus = uiState.modelStatus,
             inferenceState = uiState.inference,
             onGallery = {
+                showCameraSettings = false
                 galleryLauncher.launch(
                     PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
                 )
@@ -133,12 +156,25 @@ fun FlowerDemoScreen(viewModel: FlowerViewModel) {
                 if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
                     PackageManager.PERMISSION_GRANTED
                 ) {
+                    showCameraSettings = false
                     createAndLaunchCamera()
                 } else {
                     permissionLauncher.launch(Manifest.permission.CAMERA)
                 }
             },
-            onReset = viewModel::reset
+            onReset = {
+                showCameraSettings = false
+                viewModel.reset()
+            },
+            showCameraSettings = showCameraSettings,
+            onOpenCameraSettings = {
+                context.startActivity(
+                    Intent(
+                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.fromParts("package", context.packageName, null)
+                    )
+                )
+            }
         )
     }
 }
@@ -150,7 +186,9 @@ private fun DemoBody(
     inferenceState: InferenceState,
     onGallery: () -> Unit,
     onCamera: () -> Unit,
-    onReset: () -> Unit
+    onReset: () -> Unit,
+    showCameraSettings: Boolean,
+    onOpenCameraSettings: () -> Unit
 ) {
     val uriHandler = LocalUriHandler.current
     val actionsEnabled = modelStatus is ModelStatus.Ready && inferenceState !is InferenceState.Loading
@@ -178,6 +216,14 @@ private fun DemoBody(
             onReset = onReset,
             modifier = Modifier.fillMaxWidth()
         )
+        if (showCameraSettings) {
+            OutlinedButton(
+                onClick = onOpenCameraSettings,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Open app settings")
+            }
+        }
         Spacer(Modifier.height(4.dp))
         Text(
             "Machine learning project",
