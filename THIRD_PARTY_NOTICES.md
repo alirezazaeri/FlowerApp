@@ -47,7 +47,7 @@ Licensing of source code does not automatically grant additional rights to Image
 
 **Purpose:** The packaged `mobilenetv2_optimized.tflite` file performs 102-class flower recognition.
 
-- Training project: https://github.com/alirezazaeri/flower-classification
+- Training project: https://github.com/alirezazaeri/Flower-Classification
 - Training project source-code license: MIT License
 
 The model was trained as part of the separate Flower Classification project. The Android repository's MIT License does not by itself relicense upstream pretrained weights, source datasets, or other third-party material incorporated into or used to produce the model beyond their applicable terms.

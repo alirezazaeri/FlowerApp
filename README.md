@@ -105,7 +105,7 @@ The model is loaded once when first needed. Before inference, the application co
 | Selection | Top-one argmax |
 | Labels | 102 |
 
-The Android application uses the same TensorFlow Lite model and 102-class label mapping published in the related [Flower Classification project](https://github.com/alirezazaeri/flower-classification).
+The Android application uses the same TensorFlow Lite model and 102-class label mapping published in the related [Flower Classification project](https://github.com/alirezazaeri/Flower-Classification).
 
 ## Image preprocessing
 
@@ -205,7 +205,7 @@ The remaining lint warnings are dependency and version advisories plus upstream 
 
 ## Machine learning project
 
-Model training, dataset preparation, evaluation, and TensorFlow Lite conversion are documented in the separate [Flower Classification repository](https://github.com/alirezazaeri/flower-classification). This Android repository focuses on safe on-device integration and does not include the Oxford dataset images.
+Model training, dataset preparation, evaluation, and TensorFlow Lite conversion are documented in the separate [Flower Classification repository](https://github.com/alirezazaeri/Flower-Classification). This Android repository focuses on safe on-device integration and does not include the Oxford dataset images.
 
 ## Google Play application
 

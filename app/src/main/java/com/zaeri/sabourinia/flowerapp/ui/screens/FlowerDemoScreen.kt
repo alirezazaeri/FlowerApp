@@ -185,13 +185,13 @@ private fun DemoBody(
             modifier = Modifier.fillMaxWidth()
         )
         Text(
-            "github.com/alirezazaeri/flower-classification",
+            "github.com/alirezazaeri/Flower-Classification",
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.fillMaxWidth()
         )
         androidx.compose.material3.TextButton(
             onClick = {
-                uriHandler.openUri("https://github.com/alirezazaeri/flower-classification")
+                uriHandler.openUri("https://github.com/alirezazaeri/Flower-Classification")
             }
         ) {
             Text("Open related ML repository")
